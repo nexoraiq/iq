@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيت الذوق | منيو المطعم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fefaf2;
+            --bg-warm: #fff8ed;
+            --card-bg: #ffffff;
+            --card-hover: #fffdf8;
+            --gold: #c8963e;
+            --gold-bright: #d4a853;
+            --gold-light: #e8c97a;
+            --gold-pale: #f7ecd8;
+            --gold-soft: #f9f0e0;
+            --text-dark: #3d2e1c;
+            --text-mid: #6b5d4a;
+            --text-muted: #9b8b74;
+            --cream: #fef7ec;
+            --line: rgba(180, 140, 80, 0.3);
+            --line-soft: rgba(180, 140, 80, 0.15);
+            --radius: 20px;
+            --radius-sm: 14px;
+            --shadow-card: 0 4px 24px rgba(60, 30, 10, 0.07), 0 1px 3px rgba(60, 30, 10, 0.05);
+            --shadow-hover: 0 16px 40px rgba(60, 30, 10, 0.13), 0 2px 6px rgba(60, 30, 10, 0.06);
+            --shadow-coin: 0 6px 18px rgba(160, 100, 30, 0.25), 0 2px 4px rgba(0, 0, 0, 0.08);
+            --transition-smooth: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            --transition-soft: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            background:
+                radial-gradient(ellipse at 20% 5%, rgba(200, 150, 70, 0.06), transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(200, 150, 70, 0.05), transparent 50%),
+                var(--bg);
+            color: var(--text-dark);
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        h1,
+        h2,
+        h3,
+        .brand {
+            font-family: 'Aref Ruqaa', serif;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* ===== Ornamental divider ===== */
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 0 auto 10px;
+            color: var(--gold);
+            opacity: 0.8;
+        }
+        .ornament svg {
+            width: 80px;
+            height: 16px;
+        }
+        .ornament .line {
+            flex: 0 0 36px;
+            height: 1.5px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-bright));
+        }
+        .ornament .line.left {
+            background: linear-gradient(90deg, var(--gold-bright), transparent);
+        }
+
+        /* ===== Header / Hero ===== */
+        header.hero {
+            position: relative;
+            min-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 24px 40px;
+            overflow: hidden;
+            background:
+                linear-gradient(180deg, rgba(255, 248, 237, 0.5) 0%, rgba(254, 250, 242, 0.9) 75%, var(--bg) 100%),
+                url('https://images.unsplash.com/photo-1601050690597-df0568f70950?w=1600&q=80&auto=format&fit=crop') center 35% / cover no-repeat;
+        }
+        header.hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(200, 150, 70, 0.08), transparent 70%);
+            pointer-events: none;
+        }
+        .logo-container {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 20px;
+            /* ========== يمكنك تعديل رابط اللوجو هنا ========== */
+            /* استبدل الرابط أدناه برابط لوجو المطعم الخاص بك */
+            --logo-url: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23d4a853"/><stop offset="100%" stop-color="%23b8862d"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="100" cy="100" r="88" fill="none" stroke="url(%23g)" stroke-width="5" filter="url(%23glow)"/><circle cx="100" cy="100" r="78" fill="%23fefaf2" stroke="url(%23g)" stroke-width="1.5"/><text x="100" y="92" text-anchor="middle" font-family="Aref Ruqaa,serif" font-size="40" fill="%23c8963e" font-weight="700">بيت</text><text x="100" y="140" text-anchor="middle" font-family="Aref Ruqaa,serif" font-size="40" fill="%23b8862d" font-weight="700">الذوق</text><path d="M60 155 Q100 135 140 155" fill="none" stroke="%23d4a853" stroke-width="2" stroke-dasharray="6,4"/></svg>');
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-image: var(--logo-url);
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 8px 32px rgba(160, 110, 30, 0.2), 0 0 0 8px rgba(200, 150, 70, 0.08);
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+        .logo-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(160, 110, 30, 0.28), 0 0 0 12px rgba(200, 150, 70, 0.12);
+        }
+        header.hero .eyebrow {
+            position: relative;
+            z-index: 2;
+            letter-spacing: 5px;
+            font-size: 13px;
+            color: var(--gold);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        header.hero h1 {
+            position: relative;
+            z-index: 2;
+            font-size: clamp(44px, 8vw, 76px);
+            color: #5a3e1a;
+            margin: 0;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(200, 150, 70, 0.25);
+        }
+        header.hero p.tag {
+            position: relative;
+            z-index: 2;
+            margin: 14px 0 28px;
+            color: var(--text-mid);
+            font-size: 17px;
+            max-width: 480px;
+            font-weight: 400;
+        }
+        header.hero .badges {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 13px;
+            color: var(--gold);
+            font-weight: 500;
+        }
+        header.hero .badges span {
+            border: 1.5px solid var(--line);
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            transition: all var(--transition-soft);
+        }
+        header.hero .badges span:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: var(--gold-bright);
+            box-shadow: 0 2px 12px rgba(180, 130, 50, 0.15);
+        }
+
+        /* ===== Sticky nav ===== */
+        nav.menu-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 250, 240, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line-soft);
+            box-shadow: 0 1px 8px rgba(120, 80, 30, 0.05);
+            transition: all var(--transition-soft);
+        }
+        nav.menu-nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        nav.menu-nav ul::-webkit-scrollbar {
+            display: none;
+        }
+        nav.menu-nav a {
+            display: block;
+            padding: 17px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition-soft);
+            border-radius: 6px 6px 0 0;
+            margin: 0 2px;
+        }
+        nav.menu-nav a.active,
+        nav.menu-nav a:hover {
+            color: #5a3e1a;
+            border-color: var(--gold-bright);
+            background: rgba(200, 150, 70, 0.06);
+        }
+
+        /* ===== Sections ===== */
+        section.menu-section {
+            padding: 80px 22px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        section.menu-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-head {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-head h2 {
+            font-size: clamp(34px, 5vw, 48px);
+            color: #5a3e1a;
+            margin: 0 0 4px;
+            letter-spacing: 0.5px;
+        }
+        .section-head p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 28px;
+        }
+
+        .dish-card {
+            background: var(--card-bg);
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-soft);
+            position: relative;
+            cursor: default;
+        }
+        .dish-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold-pale);
+            box-shadow: var(--shadow-hover);
+            background: var(--card-hover);
+        }
+        .dish-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .dish-card:hover .dish-img {
+            transform: scale(1.04);
+        }
+        .dish-body {
+            padding: 22px 20px 26px;
+            position: relative;
+        }
+        .dish-body h3 {
+            font-size: 22px;
+            color: #4a2e14;
+            margin: 0 0 8px;
+            font-weight: 700;
+        }
+        .dish-body p.desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin: 0 0 10px;
+            min-height: 36px;
+            line-height: 1.6;
+        }
+        .price-coin {
+            position: absolute;
+            top: -30px;
+            left: 16px;
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 38% 28%, #f5ddb0, #d4a853 55%, #b8862d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: var(--shadow-coin), inset 0 0 0 2.5px rgba(255, 255, 255, 0.35);
+            color: #3d1f06;
+            text-align: center;
+            line-height: 1.1;
+            transition: transform var(--transition-smooth);
+            z-index: 2;
+        }
+        .dish-card:hover .price-coin {
+            transform: scale(1.08) rotate(-3deg);
+        }
+        .price-coin .num {
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .price-coin .cur {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .dish-body {
+            padding-top: 34px;
+        }
+
+        /* ===== Drinks – refined layout ===== */
+        #مشروبات .dish-img {
+            height: 170px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--gold-pale);
+        }
+        #مشروبات .dish-card {
+            border-radius: var(--radius);
+            background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
+        }
+        #مشروبات .dish-card:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #fffef9 100%);
+        }
+        #مشروبات .price-coin {
+            background: radial-gradient(circle at 38% 28%, #e8d5b0, #c8963e 55%, #a07528 100%);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            margin-top: 80px;
+            padding: 40px 22px 34px;
+            text-align: center;
+            border-top: 1px solid var(--line-soft);
+            background: var(--bg-warm);
+        }
+        footer .credit {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 1.5px solid var(--line);
+            color: var(--text-mid);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all var(--transition-soft);
+            background: #fff;
+        }
+        footer .credit:hover {
+            border-color: var(--gold-bright);
+            color: #4a2e14;
+            box-shadow: 0 4px 16px rgba(180, 130, 50, 0.15);
+        }
+        /* ========== شعار Nexora - تم التعديل هنا ========== */
+        footer .nexora-logo-img {
+            --nexora-logo: url('https://c.top4top.io/p_3825wzena1.jpg');
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-image: var(--nexora-logo);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 3px 10px rgba(160, 110, 30, 0.2);
+            transition: transform var(--transition-smooth);
+        }
+        footer .credit:hover .nexora-logo-img {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        footer .rights {
+            margin-top: 16px;
+            font-size: 12px;
+            color: #a89880;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 600px) {
+            header.hero {
+                min-height: 68vh;
+                padding: 40px 16px 30px;
+            }
+            .logo-container {
+                width: 110px;
+                height: 110px;
+            }
+            section.menu-section {
+                padding: 50px 14px 10px;
+            }
+            nav.menu-nav a {
+                padding: 13px 13px;
+                font-size: 13px;
+            }
+            .price-coin {
+                width: 56px;
+                height: 56px;
+                top: -24px;
+                left: 12px;
+            }
+            .price-coin .num {
+                font-size: 12px;
+            }
+            .dish-img {
+                height: 160px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            section.menu-section {
+                transition: none;
+                opacity: 1;
+                transform: none;
+            }
+            .dish-card,
+            .dish-card:hover,
+            .dish-card:hover .dish-img,
+            .dish-card:hover .price-coin,
+            .logo-container,
+            .logo-container:hover {
+                transition: none;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="logo-container" role="img" aria-label="شعار بيت الذوق"></div>
+        <div class="eyebrow">مطعم · مأكولات عراقية أصيلة</div>
+        <h1 class="brand">بيت الذوق</h1>
+        <p class="tag">نكهات عراقية أصيلة، طُبخت بحب وقُدّمت بروح عصرية فاخرة</p>
+        <div class="badges">
+            <span>مفتوح يوميًا ١٢ ظهرًا – ١٢ ليلاً</span>
+            <span>بغداد · المنصور</span>
+        </div>
+    </header>
+
+    <nav class="menu-nav">
+        <ul>
+            <li><a href="#مقبلات">المقبلات</a></li>
+            <li><a href="#رئيسية">الوجبات الرئيسية</a></li>
+            <li><a href="#مشروبات">المشروبات</a></li>
+            <li><a href="#حلويات">الحلويات</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===================== المقبلات ===================== -->
+    <section class="menu-section" id="مقبلات">
+        <div class="section-head">
+            <div class="ornament">
+                <span class="line left"></span>
+                <svg viewBox="0 0 90 18"><path d="M45 1 L51 9 45 17 39 9 Z M20 9 a 6 6 0 1 1 0.01 0 M70 9 a 6 6 0 1 1 0.01 0" fill="currentColor"/></svg>
+                <span class="line"></span>
+            </div>
+            <h2>المقبلات</h2>
+            <p>بدايات شهية تفتح الشهية بنكهات البيت</p>
+        </div>
+        <div class="grid">
+            <div class="dish-card">
+                <img class="dish-img" src="https://c.top4top.io/p_3825ugk9q1.jpg" alt="حمص بالطحينة" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">7,000</span><span class="cur">د.ع</span></div>
+                    <h3>حمص بالطحينة</h3>
+                    <p class="desc">حمص مهروس بالطحينة وزيت الزيتون مع صنوبر محمّص</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://g.top4top.io/p_38252xxoe1.jpg" alt="متبل باذنجان" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">6,500</span><span class="cur">د.ع</span></div>
+                    <h3>متبل باذنجان</h3>
+                    <p class="desc">باذنجان مشوي مهروس بالثوم والطحينة وزيت الزيتون</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://k.top4top.io/p_38251y2g61.jpg" alt="دولمة ورق عنب" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">9,000</span><span class="cur">د.ع</span></div>
+                    <h3>دولمة ورق عنب</h3>
+                    <p class="desc">ورق عنب محشي بالأرز واللحم المفروم على الطريقة البيتية</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://g.top4top.io/p_38250sdxi1.jpg" alt="كبة مقلية" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">8,500</span><span class="cur">د.ع</span></div>
+                    <h3>كبة مقلية</h3>
+                    <p class="desc">كرات برغل محشية باللحم المفروم والبصل، مقرمشة من الخارج</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://l.top4top.io/p_3825xmjyy1.jpg" alt="سلطة فتوش" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">6,000</span><span class="cur">د.ع</span></div>
+                    <h3>سلطة فتوش</h3>
+                    <p class="desc">خضار طازجة وخبز محمّص مع دبس الرمان والسماق</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://f.top4top.io/p_3825klbqy1.jpg" alt="شوربة عدس" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">5,000</span><span class="cur">د.ع</span></div>
+                    <h3>شوربة عدس</h3>
+                    <p class="desc">شوربة عدس أحمر دافئة بالكمون ولمسة من الليمون</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== الوجبات الرئيسية ===================== -->
+    <section class="menu-section" id="رئيسية">
+        <div class="section-head">
+            <div class="ornament">
+                <span class="line left"></span>
+                <svg viewBox="0 0 90 18"><path d="M45 1 L51 9 45 17 39 9 Z M20 9 a 6 6 0 1 1 0.01 0 M70 9 a 6 6 0 1 1 0.01 0" fill="currentColor"/></svg>
+                <span class="line"></span>
+            </div>
+            <h2>الوجبات الرئيسية</h2>
+            <p>أطباق تراثية عراقية تُحضّر على الطريقة الأصلية</p>
+        </div>
+        <div class="grid">
+            <div class="dish-card">
+                <img class="dish-img" src="https://e.top4top.io/p_3825iz2dt1.jpg" alt="قيمة عراقية" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">18,000</span><span class="cur">د.ع</span></div>
+                    <h3>قيمة عراقية</h3>
+                    <p class="desc">يخنة لحم مع البازلاء والبطاطا، تُقدّم مع الرز العنبر</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://a.top4top.io/p_3825r1hm91.jpg" alt=" كباب لحم" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">22,000</span><span class="cur">د.ع</span></div>
+                    <h3> كباب لحم</h3>
+                    <p class="desc">أسياخ لحم مشوية على الفحم، تُقدّم مع رز ومخللات</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://b.top4top.io/p_38251le911.jpg" alt="مسقوف سمك شبوط" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">28,000</span><span class="cur">د.ع</span></div>
+                    <h3>مسقوف سمك شبوط</h3>
+                    <p class="desc">سمك شبوط مشوي على الطريقة العراقية التقليدية بنار الحطب</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://e.top4top.io/p_3825pfjro1.jpg" alt="برياني عراقي بالدجاج" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">20,000</span><span class="cur">د.ع</span></div>
+                    <h3>برياني عراقي بالدجاج</h3>
+                    <p class="desc">رز بسمتي مع دجاج وتوابل وزبيب ولوز محمّص</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://g.top4top.io/p_3825lfmd41.jpg" alt="تشريب لحم" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">16,000</span><span class="cur">د.ع</span></div>
+                    <h3>تشريب لحم</h3>
+                    <p class="desc">خبز منقوع بمرقة اللحم الغنية مع الخضار</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://f.top4top.io/p_3825o8eet1.jpg" alt="باجة مطبوخة" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">25,000</span><span class="cur">د.ع</span></div>
+                    <h3>باجة مطبوخة</h3>
+                    <p class="desc">طبق تراثي يُطبخ على نار هادئة لساعات طويلة</p>
+                </div>
+            
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=500&q=80&auto=format&fit=crop" alt="دجاج مشوي" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">17,000</span><span class="cur">د.ع</span></div>
+                    <h3>دجاج مشوي</h3>
+                    <p class="desc">نصف دجاجة مشوية بالأعشاب والبهارات البيتية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== المشروبات ===================== -->
+    <section class="menu-section" id="مشروبات">
+        <div class="section-head">
+            <div class="ornament">
+                <span class="line left"></span>
+                <svg viewBox="0 0 90 18"><path d="M45 1 L51 9 45 17 39 9 Z M20 9 a 6 6 0 1 1 0.01 0 M70 9 a 6 6 0 1 1 0.01 0" fill="currentColor"/></svg>
+                <span class="line"></span>
+            </div>
+            <h2>المشروبات</h2>
+            <p>مشروبات بارّدة وساخنة منعشة تُكمّل تجربتك</p>
+        </div>
+        <div class="grid">
+            <div class="dish-card">
+                <img class="dish-img" src="https://l.top4top.io/p_3825zleqp1.jpg" alt="شاي عراقي" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">2,000</span><span class="cur">د.ع</span></div>
+                    <h3>شاي عراقي أصيل</h3>
+                    <p class="desc">شاي أحمر مغلي على الطريقة التقليدية بفنجان زجاجي</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://j.top4top.io/p_3825glrr41.jpg" alt="لبن بالنعناع" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">3,000</span><span class="cur">د.ع</span></div>
+                    <h3>لبن بالنعناع</h3>
+                    <p class="desc">لبن سائل طبيعي بارد منعّش بالنعناع الطازج</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://i.top4top.io/p_3817xkv8q1.jpg" alt="عصير رمان" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">5,000</span><span class="cur">د.ع</span></div>
+                    <h3>عصير رمان طازج</h3>
+                    <p class="desc">عصير رمان طبيعي ١٠٠٪ بدون أي إضافات</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://b.top4top.io/p_381764azm1.jpg" alt="ليمون نعناع" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">4,000</span><span class="cur">د.ع</span></div>
+                    <h3>ليمون نعناع</h3>
+                    <p class="desc">عصير ليمون بارد مع أوراق النعناع الطازجة</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://b.top4top.io/p_3817b1rid1.jpg" alt="قهوة عربية" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">3,500</span><span class="cur">د.ع</span></div>
+                    <h3>قهوة عربية</h3>
+                    <p class="desc">قهوة محمّصة بالهيل، تُقدّم بفنجان تقليدي</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://e.top4top.io/p_3825hn6k61.jpg" alt="مشروب غازي" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">750</span><span class="cur">د.ع</span></div>
+                    <h3>مشروب غازي مثلج</h3>
+                    <p class="desc">متوفر بعدة نكهات، يُقدّم مثلجًا</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== الحلويات ===================== -->
+    <section class="menu-section" id="حلويات">
+        <div class="section-head">
+            <div class="ornament">
+                <span class="line left"></span>
+                <svg viewBox="0 0 90 18"><path d="M45 1 L51 9 45 17 39 9 Z M20 9 a 6 6 0 1 1 0.01 0 M70 9 a 6 6 0 1 1 0.01 0" fill="currentColor"/></svg>
+                <span class="line"></span>
+            </div>
+            <h2>الحلويات</h2>
+            <p>لمسة حلوة تُختم بها الوجبة</p>
+        </div>
+        <div class="grid">
+            <div class="dish-card">
+                <img class="dish-img" src="https://f.top4top.io/p_3825nozc91.jpg" alt="بقلاوة بالفستق" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">6,000</span><span class="cur">د.ع</span></div>
+                    <h3>بقلاوة بالفستق</h3>
+                    <p class="desc">عجين رقيق محشي بالفستق الحلبي مغمور بالشربات</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://k.top4top.io/p_3825mlyve1.jpg" alt="زلابية عراقية" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">4,500</span><span class="cur">د.ع</span></div>
+                    <h3>زلابية عراقية</h3>
+                    <p class="desc">عجين مقلي مقرمش مغمور بالشربات الذهبي الساخن</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://h.top4top.io/p_3825vjdsc1.jpg" alt="كنافة بالقشطة" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">7,000</span><span class="cur">د.ع</span></div>
+                    <h3>كنافة بالقشطة</h3>
+                    <p class="desc">كنافة محمّرة محشوة بالقشطة الطازجة وشربات السكر</p>
+                </div>
+            </div>
+            <div class="dish-card">
+                <img class="dish-img" src="https://k.top4top.io/p_3825l2lu71.jpg" alt="مهلبية" loading="lazy">
+                <div class="dish-body">
+                    <div class="price-coin"><span class="num">5,000</span><span class="cur">د.ع</span></div>
+                    <h3>مهلبية</h3>
+                    <p class="desc">حلوى الحليب الناعمة برشة فستق وقرفة</p>
+                </div>
+            </div>
+            
+            </div>
+    </section>
+
+    <footer>
+        <a class="credit" href="#" target="_blank" rel="noopener">
+            <div class="nexora-logo-img" role="img" aria-label="شعار Nexora"></div>
+            <span>تم إنشاء هذا المنيو بواسطة Nexora</span>
+        </a>
+        <div class="rights">© جميع الحقوق محفوظة لمطعم بيت الذوق</div>
+    </footer>
+
+    <script>
+        // Scroll-triggered fade-in for sections
+        const sections = document.querySelectorAll('.menu-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(sec => observer.observe(sec));
+
+        // Active nav link highlighting on scroll
+        const navLinks = document.querySelectorAll('.menu-nav a');
+        const linkMap = {};
+        navLinks.forEach(link => {
+            const id = link.getAttribute('href').slice(1);
+            linkMap[id] = link;
+        });
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const link = linkMap[entry.target.id];
+                if (!link) return;
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-40% 0px -40% 0px' });
+        sections.forEach(sec => navObserver.observe(sec));
+
+        // Smooth scroll for nav links (extra smoothness)
+        document.querySelectorAll('.menu-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').slice(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
