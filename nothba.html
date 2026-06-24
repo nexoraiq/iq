@@ -1,0 +1,733 @@
+ك<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قائمة طعام - مطعم النخبة</title>
+
+    <!-- Google Font for Modern Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ----- RESET & BASE ----- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f9f7f4;
+            color: #2d2a24;
+            line-height: 1.6;
+            padding: 0 20px 0 20px;
+        }
+
+        /* ----- GOLD ACCENT VARIABLES ----- */
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --gold-subtle: #f5efe0;
+            --gold-dark: #a8893a;
+            --bg-card: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 14px 45px rgba(0, 0, 0, 0.10);
+            --radius: 20px;
+            --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ----- CONTAINER ----- */
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 20px 0 30px 0;
+        }
+
+        /* ----- HEADER / HERO ----- */
+        .hero {
+            text-align: center;
+            padding: 50px 20px 40px 20px;
+            background: linear-gradient(145deg, #ffffff 0%, #fcf9f5 100%);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 48px;
+            border-bottom: 4px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -15%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 7vw, 4.6rem);
+            font-weight: 800;
+            color: #1f1c17;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 300;
+            color: #6b645a;
+            margin-top: 6px;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--gold-light);
+            display: inline-block;
+            padding-top: 12px;
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+
+        .hero .gold-line {
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            margin: 14px auto 0 auto;
+            border-radius: 4px;
+        }
+
+        /* ----- SECTION TITLES ----- */
+        .section-title {
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 700;
+            color: #1f1c17;
+            margin: 50px 0 28px 0;
+            padding-right: 18px;
+            border-right: 6px solid var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .badge {
+            background: var(--gold);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 14px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+        }
+
+        /* ----- MENU GRID ----- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        /* ----- CARD ----- */
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform var(--transition), box-shadow var(--transition);
+            border: 1px solid rgba(201, 168, 76, 0.08);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.7s ease forwards;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(201, 168, 76, 0.20);
+        }
+
+        .menu-card .card-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            background: #ede9e2;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .card-img {
+            transform: scale(1.03);
+        }
+
+        .menu-card .card-body {
+            padding: 18px 20px 22px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card .card-body .item-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f1c17;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-card .card-body .item-name .price {
+            font-weight: 700;
+            color: var(--gold-dark);
+            font-size: 1.15rem;
+            background: var(--gold-subtle);
+            padding: 0 14px;
+            border-radius: 40px;
+            line-height: 2;
+            white-space: nowrap;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .menu-card .card-body .item-desc {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #6b645a;
+            margin-top: 6px;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .menu-card .card-body .item-tag {
+            margin-top: 12px;
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gold-dark);
+            background: var(--gold-subtle);
+            padding: 0 14px;
+            border-radius: 40px;
+            line-height: 2;
+            align-self: flex-start;
+            border: 1px solid rgba(201, 168, 76, 0.12);
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* scroll-triggered re-animation via JS */
+        .menu-card.animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: none;
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .menu-card.animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ----- FOOTER ----- */
+        .footer {
+            margin-top: 60px;
+            padding: 22px 20px 22px 20px;
+            border-top: 1px solid rgba(201, 168, 76, 0.20);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: #fcfaf7;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .footer .footer-text {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #4a443c;
+            letter-spacing: 0.3px;
+        }
+
+        .footer .footer-text strong {
+            font-weight: 700;
+            color: var(--gold-dark);
+        }
+
+        .footer .footer-logo-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 10px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border-radius: 40px;
+            padding: 4px 14px 4px 10px;
+            background: rgba(201, 168, 76, 0.06);
+            border: 1px solid rgba(201, 168, 76, 0.10);
+        }
+
+        .footer .footer-logo-link:hover {
+            transform: scale(1.04);
+            background: rgba(201, 168, 76, 0.12);
+            border-color: rgba(201, 168, 76, 0.25);
+        }
+
+        .footer .footer-logo-link .logo-img {
+            height: 34px;
+            width: auto;
+            max-width: 120px;
+            object-fit: contain;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .footer .footer-logo-link .logo-text {
+            font-weight: 700;
+            color: var(--gold-dark);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer .footer-divider {
+            width: 1px;
+            height: 26px;
+            background: rgba(201, 168, 76, 0.20);
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 768px) {
+            body {
+                padding: 0 12px 0 12px;
+            }
+
+            .hero {
+                padding: 34px 16px 30px 16px;
+                margin-bottom: 30px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2rem, 8vw, 2.8rem);
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+                margin-top: 36px;
+                margin-bottom: 20px;
+                padding-right: 14px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 18px;
+            }
+
+            .menu-card .card-img {
+                height: 150px;
+            }
+
+            .menu-card .card-body {
+                padding: 14px 16px 18px 16px;
+            }
+
+            .menu-card .card-body .item-name {
+                font-size: 1.05rem;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .menu-card .card-body .item-name .price {
+                font-size: 1rem;
+                padding: 0 12px;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 10px;
+                padding: 18px 14px;
+                text-align: center;
+            }
+
+            .footer .footer-divider {
+                display: none;
+            }
+
+            .footer .footer-logo-link {
+                padding: 4px 12px 4px 8px;
+            }
+
+            .footer .footer-logo-link .logo-img {
+                height: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+                max-width: 380px;
+                margin: 0 auto;
+            }
+
+            .menu-card .card-img {
+                height: 170px;
+            }
+
+            .hero .subtitle {
+                font-size: 0.95rem;
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .section-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ----- SCROLLBAR STYLING ----- */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f3efe9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-light);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HERO ===== -->
+        <header class="hero">
+            <h1>مطعم <span>النخبة</span></h1>
+            <div class="subtitle">⸻  أرقى المأكولات بلمسة عصرية  ⸻</div>
+            <div class="gold-line"></div>
+        </header>
+
+        <!-- ===== MENU SECTIONS ===== -->
+        <!-- Appetizers -->
+        <h2 class="section-title">
+            المقبلات
+            <span class="badge">4</span>
+        </h2>
+        <div class="menu-grid" id="appetizers-grid"></div>
+
+        <!-- Main Dishes -->
+        <h2 class="section-title">
+            الأطباق الرئيسية
+            <span class="badge">5</span>
+        </h2>
+        <div class="menu-grid" id="mains-grid"></div>
+
+        <!-- Beverages -->
+        <h2 class="section-title">
+            المشروبات
+            <span class="badge">5</span>
+        </h2>
+        <div class="menu-grid" id="beverages-grid"></div>
+
+        <!-- Desserts -->
+        <h2 class="section-title">
+            الحلويات
+            <span class="badge">4</span>
+        </h2>
+        <div class="menu-grid" id="desserts-grid"></div>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <span class="footer-text">
+                تم تصميم هذا المنيو بواسطة <strong>Nexora</strong>
+            </span>
+            <div class="footer-divider"></div>
+            <a href="#" class="footer-logo-link" id="footerLogoLink">
+                <img src="https://c.top4top.io/p_3825wzena1.jpg" alt="Nexora Logo" class="logo-img" id="footerLogoImg" />
+                <span class="logo-text">Nexora</span>
+            </a>
+        </footer>
+
+    </div>
+
+    <script>
+        // ================================================================
+        //  CONFIG
+        // ================================================================
+
+        const LOGO_URL = 'https://c.top4top.io/p_3825wzena1.jpg';
+        const RESTAURANT_NAME = 'مطعم النخبة';
+
+        // ================================================================
+        //  MENU DATA - يمكنك إضافة روابط الصور الخاصة بك هنا يدوياً
+        // ================================================================
+
+        const menuData = {
+            appetizers: [{
+                id: 'hummus',
+                name: 'حمص بالطحينة',
+                desc: 'حمص ناعم مع طحينة السمسم، زيت زيتون، وبابريكا مدخنة',
+                price: 3500,
+                imgUrl: 'https://c.top4top.io/p_3825ugk9q1.jpg',
+                tag: 'نباتي'
+            }, {
+                id: 'baba-ghanoush',
+                name: 'متبل باذنجان',
+                desc: 'باذنجان مشوي بالثوم والطحينة وزيت الزيتون البكر',
+                price: 3000,
+                imgUrl: 'https://g.top4top.io/p_38252xxoe1.jpg',
+                tag: 'نباتي'
+            }, {
+                id: 'grape-leaves',
+                name: 'ورق عنب',
+                desc: 'أوراق عنب فاخرة محشوة بالأرز والخضروات والليمون',
+                price: 4000,
+                imgUrl: 'https://k.top4top.io/p_38251y2g61.jpg',
+                tag: 'نباتي'
+            }, {
+                id: 'falafel',
+                name: 'فلافل (٦ قطع)',
+                desc: 'كرات الحمص المقلية المقرمشة تقدم مع الطحينة والطرشي',
+                price: 2500,
+                imgUrl: 'https://e.top4top.io/p_382504grp1.jpg',
+                tag: 'نباتي'
+            }],
+
+            mains: [{
+                id: 'kebab',
+                name: 'كباب عراقي',
+                desc: 'لحم ضأن عراقي طازج مشوي على الفحم مع خضار مشوية',
+                price: 8500,
+                imgUrl: 'https://a.top4top.io/p_3825r1hm91.jpg',
+                tag: 'مشاوي'
+            }, {
+                id: 'masgouf',
+                name: 'سمك مسكوف',
+                desc: 'سمك طازج مشوي على الطريقة العراقية الأصيلة بالأخشاب الطبيعية',
+                price: 12000,
+                imgUrl: 'https://b.top4top.io/p_38251le911.jpg',
+                tag: 'سمك'
+            }, {
+                id: 'grilled-chicken',
+                name: 'دجاج مشوي',
+                desc: ' دجاجة متبلة مشوية على الفحم مع أرز بسمتي فاخر',
+                price: 7500,
+                imgUrl: 'https://e.top4top.io/p_3825e1jez1.jpg',
+                tag: 'دجاج'
+            }, {
+                id: 'meat-stew',
+                name: 'تشريب لحم',
+                desc: 'قطع لحم مطهوة ببطء مع خبز الرقاق ومرق الخضار الغني',
+                price: 8000,
+                imgUrl: 'https://g.top4top.io/p_3825lfmd41.jpg',
+                tag: 'تشريب'
+            }],
+
+            beverages: [{
+                id: 'iraqi-tea',
+                name: 'شاي عراقي مهيل',
+                desc: 'شاي سيلاني أصيل منكه بالهيل الطبيعي، مخدر ببطء',
+                price: 1000,
+                imgUrl: 'https://l.top4top.io/p_3825zleqp1.jpg',
+                tag: 'ساخن'
+            }, {
+                id: 'arabic-coffee',
+                name: 'قهوة عربية',
+                desc: 'قهوة شقراء محضرة مع الهيل والزعفران الأصلي',
+                price: 1500,
+                imgUrl: 'https://b.top4top.io/p_3817b1rid1.jpg',
+                tag: 'ساخن'
+            }, {
+                id: 'lemon-mint',
+                name: 'عصير ليمون نعناع',
+                desc: 'مزيج منعش من الليمون الطازج وأوراق النعناع الخضراء',
+                price: 2000,
+                imgUrl: 'https://b.top4top.io/p_381764azm1.jpg',
+                tag: 'منعش'
+            }, {
+                id: 'orange-juice',
+                name: 'عصير برتقال',
+                desc: 'برتقال طبيعي معصور طازجاً غني بالفيتامينات',
+                price: 2500,
+                imgUrl: 'https://b.top4top.io/p_3817lctn01.jpg',
+                tag: 'طازج'
+            }, {
+                id: 'cola',
+                name: 'مشروب غازي',
+                desc: 'مجموعة متنوعة من المشروبات الغازية المثلجة',
+                price: 1500,
+                imgUrl: 'https://e.top4top.io/p_3825hn6k61.jpg',
+                tag: 'مثلج'
+            }],
+
+            desserts: [{
+                id: 'kunafa',
+                name: 'كنافة نابلسية',
+                desc: 'كنافة ساخنة بالجبنة الفاخرة، فستق حلبي وقطر ذهبي',
+                price: 4500,
+                imgUrl: 'https://h.top4top.io/p_3825vjdsc1.jpg',
+                tag: 'حلويات'
+            }, {
+                id: 'baklava',
+                name: 'بقلاوة مشكلة',
+                desc: 'رقائق هشة محشوة بالمكسرات الفاخرة وعسل النحل',
+                price: 3500,
+                imgUrl: 'https://f.top4top.io/p_3825nozc91.jpg',
+                tag: 'حلويات'
+            }, {
+                id: 'maamoul',
+                name: 'معمول بالتمر',
+                desc: 'كعك هش محشو بأجود أنواع التمر ومنكه بماء الزهر',
+                price: 3000,
+                imgUrl: 'https://j.top4top.io/p_3825iqcp01.jpg',
+                tag: 'حلويات'
+            }, ]
+        };
+
+        // ================================================================
+        //  RENDER FUNCTION
+        // ================================================================
+
+        function renderMenu() {
+            const grids = {
+                appetizers: document.getElementById('appetizers-grid'),
+                mains: document.getElementById('mains-grid'),
+                beverages: document.getElementById('beverages-grid'),
+                desserts: document.getElementById('desserts-grid')
+            };
+
+            const sectionMap = {
+                appetizers: menuData.appetizers,
+                mains: menuData.mains,
+                beverages: menuData.beverages,
+                desserts: menuData.desserts
+            };
+
+            Object.keys(sectionMap).forEach((key) => {
+                const items = sectionMap[key];
+                const grid = grids[key];
+                if (!grid) return;
+
+                grid.innerHTML = '';
+
+                items.forEach((item, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'menu-card animate-on-scroll';
+                    card.style.animationDelay = `${index * 0.05}s`;
+
+                    const formattedPrice = item.price.toLocaleString('ar-IQ');
+
+                    card.innerHTML = `
+                        <img
+                            class="card-img"
+                            src="${item.imgUrl}"
+                            alt="${item.name}"
+                            loading="lazy"
+                            onerror="this.src='https://placehold.co/600x400?text=صورة غير متوفرة'"
+                        />
+                        <div class="card-body">
+                            <div class="item-name">
+                                ${item.name}
+                                <span class="price">${formattedPrice} د.ع</span>
+                            </div>
+                            <div class="item-desc">${item.desc}</div>
+                            <span class="item-tag">${item.tag}</span>
+                        </div>
+                    `;
+
+                    grid.appendChild(card);
+                });
+            });
+
+            observeCards();
+        }
+
+        // ================================================================
+        //  INTERSECTION OBSERVER
+        // ================================================================
+
+        function observeCards() {
+            const cards = document.querySelectorAll('.menu-card.animate-on-scroll');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px'
+                });
+
+                cards.forEach((card) => observer.observe(card));
+            } else {
+                cards.forEach((card) => card.classList.add('visible'));
+            }
+        }
+
+        // ================================================================
+        //  INIT
+        // ================================================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMenu();
+            
+            const logoImg = document.getElementById('footerLogoImg');
+            if (logoImg) logoImg.src = LOGO_URL;
+
+            const heroTitle = document.querySelector('.hero h1');
+            if (heroTitle) {
+                heroTitle.innerHTML = `مطعم <span>النخبة</span>`;
+            }
+        });
+
+        window.addEventListener('load', observeCards);
+
+    </script>
+
+</body>
+</html>
